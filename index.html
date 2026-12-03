@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Aadhya's Real Universe Lab 🚀</title>
+  <style>
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #151942, #070817);
+      color: white;
+      min-height: 100vh;
+    }
+    #login-screen {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .login-box {
+      background: #15183b;
+      border: 3px solid #4cc9f0;
+      border-radius: 18px;
+      padding: 35px;
+      width: 350px;
+      text-align: center;
+      box-shadow: 0 0 25px rgba(76, 201, 240, 0.3);
+    }
+    .login-box h1 { color: #ffd700; margin-top: 0; font-size: 24px; }
+    .login-box input {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0 15px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 15px;
+    }
+    .btn {
+      background: #4cc9f0;
+      color: #070817;
+      border: none;
+      padding: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 10px;
+      cursor: pointer;
+      width: 100%;
+    }
+    .btn:hover { background: #72efdd; }
+    #app-screen {
+      width: 100%;
+      min-height: 100vh;
+      padding: 20px 30px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #262b63;
+      padding-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    header h1 { color: #ffd700; margin: 0; font-size: 25px; }
+    header p { color: #a5b4fc; margin: 4px 0 0; font-size: 13px; }
+    .top-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    .action-btn {
+      background: #ffd700;
+      color: #070817;
+      border: none;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: bold;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .action-btn.blue { background: #4cc9f0; }
+    .action-btn.purple { background: #c084fc; color: #070817; }
+    .action-btn.green { background: #4ade80; color: #070817; }
+    .action-btn.red { background: #ff6b6b; color: white; }
+    .controls { display: flex; gap: 10px; margin: 14px 0; flex-wrap: wrap; }
+    .controls input, .controls select {
+      padding: 11px;
+      border-radius: 10px;
+      border: 2px solid #4cc9f0;
+      background: #101330;
+      color: white;
+      font-size: 14px;
+    }
+    .controls input { flex: 1; min-width: 240px; }
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 20px;
+      height: calc(100vh - 185px);
+      min-height: 460px;
+    }
+    .list-box {
+      background: #111433;
+      border: 2px solid #2b3175;
+      border-radius: 15px;
+      height: 100%;
+      overflow-y: auto;
+      padding: 10px;
+    }
+    .item-row {
+      padding: 11px;
+      border-bottom: 1px solid #23285e;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .item-row:hover { background: #1e245c; }
+    .badge {
+      background: #4cc9f0;
+      color: #070817;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+    .detail-box {
+      background: #15183b;
+      border: 2px solid #ffd700;
+      border-radius: 15px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-y: auto;
+    }
+    .detail-box img {
+      width: 100%;
+      max-height: 200px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2px solid #4cc9f0;
+      margin-bottom: 10px;
+    }
+    .detail-box h2 { color: #ffd700; margin: 4px 0; font-size: 21px; text-align: center; }
+    .ten-lines {
+      width: 100%;
+      background: #0d102b;
+      border: 1px solid #2e357a;
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-top: 10px;
+      text-align: left;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #e2e8f0;
+      white-space: pre-line;
+    }
+    .nasa-link {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 9px 16px;
+      background: #ffd700;
+      color: #070817;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+{% if not logged_in %}
+  <div id="login-screen">
+    <form class="login-box" method="POST" action="/">
+      <h1>🔐 Aadhya's Real Space Lab</h1>
+      <p style="color:#a5b4fc; font-size:13px;">Connected to NASA & 530M+ Real Space Catalogs</p>
+      <input type="text" name="username" value="Aadhya" placeholder="Scientist Name" required />
+      <input type="password" name="password" value="space123" placeholder="Password" required />
+      <button type="submit" class="btn">🚀 Launch Real Space Lab</button>
+      {% if error_msg %}
+        <p style="color:#ff6b6b; font-size:13px;">{{ error_msg }}</p>
+      {% endif %}
+    </form>
+  </div>
+{% else %}
+  <div id="app-screen">
+    <header>
+      <div>
+        <h1>🚀 {{ scientist }}'s Real Universe Lab</h1>
+        <p id="status-text">Connected to NASA Exoplanet Archive + 530M+ Real Space Object Catalogs (10-Line Profiles)</p>
+      </div>
+      <div class="top-btns">
+        <button class="action-btn blue" id="btn-planets" onclick="loadNasaPlanets()">🪐 Load 6,300+ NASA Exoplanets</button>
+        <button class="action-btn purple" id="btn-bh" onclick="loadCatalogMode('blackholes', 'btn-bh')">🕳️ Load Real Black Holes & Quasars</button>
+        <button class="action-btn green" id="btn-stars" onclick="loadCatalogMode('stars', 'btn-stars')">⭐ Load Nearby Real Stars</button>
+        <button class="action-btn" onclick="toggleFullScreen()">🖥️ Full Screen</button>
+        <a class="action-btn red" href="/logout">🚪 Logout</a>
+      </div>
+    </header>
+    <div class="controls">
+      <input type="text" id="search-input" placeholder="🔍 Filter loaded objects OR search any of 530M+ real space objects..." oninput="filterObjects()" />
+      <button class="action-btn blue" onclick="searchDeepSpace()">🔭 Search 530M+ Live Catalog</button>
+      <select id="category-select" onchange="filterObjects()">
+        <option value="All">All Real Objects</option>
+        <option value="Exoplanet">🪐 Real Exoplanets</option>
+        <option value="Black Hole">🕳️ Real Black Holes</option>
+        <option value="Star">⭐ Real Stars (O, B, A, F, G, K, M, Pulsars)</option>
+        <option value="Galaxy">🌌 Real Galaxies</option>
+      </select>
+    </div>
+
+    <div class="main-grid">
+      <div class="list-box" id="object-list"></div>
+      <div class="detail-box">
+        <img id="detail-img" src="{{ category_images['Black Hole'] }}" alt="Real Space Photo" />
+        <h2 id="detail-title">Phoenix A (Ultramassive Black Hole)</h2>
+        <span class="badge" id="detail-type">Black Hole</span>
+        <div class="ten-lines" id="detail-desc"></div>
+        <a id="detail-url" class="nasa-link" href="https://nasa.gov" target="_blank">🔭 Open Official NASA / Catalog Page</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let universeData = {{ universe_data | tojson }};
+    let planetsLoaded = false;
+
+    function renderList(items) {
+      const listBox = document.getElementById("object-list");
+      listBox.innerHTML = "";
+      const visibleItems = items.slice(0, 500);
+
+      visibleItems.forEach((obj) => {
+        const row = document.createElement("div");
+        row.className = "item-row";
+        row.innerHTML = `<span>${obj.name}</span><span class="badge">${obj.type}</span>`;
+        row.onclick = () => showDetails(obj);
+        listBox.appendChild(row);
+      });
+
+      if (items.length > 500) {
+        const note = document.createElement("div");
+        note.style.padding = "12px";
+        note.style.color = "#a5b4fc";
+        note.style.textAlign = "center";
+        note.textContent = `Showing first 500 of ${items.length.toLocaleString()} loaded objects — type to filter!`;
+        listBox.appendChild(note);
+      }
+    }
+
+    async function showDetails(obj) {
+      document.getElementById("detail-img").src = obj.img;
+      document.getElementById("detail-title").textContent = obj.name;
+      document.getElementById("detail-type").textContent = obj.type;
+      document.getElementById("detail-desc").textContent = obj.details;
+      document.getElementById("detail-url").href = obj.url;
+
+      try {
+        const cleanName = obj.name.split("(")[0].trim();
+        const res = await fetch(`/api/nasa-image?q=${encodeURIComponent(cleanName)}`);
+        const data = await res.json();
+        if (data.img) {
+          document.getElementById("detail-img").src = data.img;
+        }
+      } catch (e) {}
+    }
+
+    function filterObjects() {
+      const q = document.getElementById("search-input").value.toLowerCase();
+      const cat = document.getElementById("category-select").value;
+      const filtered = universeData.filter((obj) => {
+        const matchesCat = cat === "All" || obj.type === cat;
+        const matchesText = obj.name.toLowerCase().includes(q) || obj.details.toLowerCase().includes(q);
+        return matchesCat && matchesText;
+      });
+      renderList(filtered);
+    }
+
+    async function loadNasaPlanets() {
+      if (planetsLoaded) return;
+      const btn = document.getElementById("btn-planets");
+      const status = document.getElementById("status-text");
+      btn.disabled = true;
+      btn.textContent = "⏳ Downloading 6,300+ from NASA...";
+
+      try {
+        const res = await fetch("/api/nasa-planets");
+        const data = await res.json();
+        if (data.items) {
+          universeData = universeData.concat(data.items);
+          planetsLoaded = true;
+          btn.textContent = `✅ ${data.count.toLocaleString()} NASA Planets Loaded!`;
+          status.textContent = `Loaded ${universeData.length.toLocaleString()} Confirmed Real Space Objects (10-Line Profiles)`;
+          filterObjects();
+        } else {
+          btn.disabled = false;
+          btn.textContent = "⚠️ Retry NASA Planets";
+        }
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = "⚠️ Retry NASA Planets";
+      }
+    }
+
+    async function loadCatalogMode(mode, btnId) {
+      const btn = document.getElementById(btnId);
+      const status = document.getElementById("status-text");
+      const oldText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "⏳ Querying Deep Space Catalog...";
+
+      try {
+        const res = await fetch(`/api/discover-universe?mode=${mode}`);
+        const data = await res.json();
+        if (data.items) {
+          universeData = data.items.concat(universeData);
+          btn.textContent = `✅ +${data.count} Added!`;
+          status.textContent = `Loaded ${universeData.length.toLocaleString()} Confirmed Real Space Objects (10-Line Profiles)`;
+          filterObjects();
+        } else {
+          btn.disabled = false;
+          btn.textContent = oldText;
+        }
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = oldText;
+      }
+    }
+
+    async function searchDeepSpace() {
+      const q = document.getElementById("search-input").value.trim();
+      if (!q) {
+        alert("Type any real star, black hole, quasar, or galaxy name (e.g. Kepler, Vega, Messier, HD, Gaia, TON) first!");
+        return;
+      }
+      const status = document.getElementById("status-text");
+      status.textContent = `🔭 Searching 530M+ real objects in SIMBAD/NASA for "${q}"...`;
+
+      try {
+        const res = await fetch(`/api/discover-universe?mode=search&q=${encodeURIComponent(q)}`);
+        const data = await res.json();
+        if (data.items && data.items.length > 0) {
+          universeData = data.items.concat(universeData);
+          status.textContent = `✅ Found ${data.count} real matches for "${q}"! Total loaded: ${universeData.length.toLocaleString()}`;
+          filterObjects();
+          showDetails(data.items[0]);
+        } else {
+          status.textContent = `No exact catalog match found for "${q}". Try HD, HIP, NGC, Messier, Kepler, or Gaia IDs!`;
+        }
+      } catch (err) {
+        status.textContent = "Error searching deep space catalog.";
+      }
+    }
+
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen();
+      } else {
+        document.exitFullscreen();
+      }
+    }
+
+    renderList(universeData);
+    if (universeData.length > 0) showDetails(universeData[0]);
+  </script>
+{% endif %}
+
+</body>
+</html>
